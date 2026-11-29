@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanl Publishing</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE literary house, calm and exact, a reading room more than a shop
+   IDEA every page is built like the series cover: a white label panel set into a watercolour field
+   PICTURE the real covers standing on a shelf across the watercolour band; on a book page, the cover itself
+   COLOUR white paper, ink #1d2729, watercolour teal #2f9fb3, lake blue #2a6fb0, leaf green #4a9e6b, one warm accent #c2563b for links and numbers
+   TYPE Gowun Batang for titles and poems, Noto Sans KR for everything that is read quickly
+   LAYOUT header with five series; hero band = label panel left + shelf right, stacked on phones; series pages are a numbered grid; book pages are cover column + six sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1719);--paper:light-dark(#ffffff,#16211f);--ink:light-dark(#1d2729,#e7eeec);--soft:light-dark(#5b686a,#9fb0ad);--line:light-dark(#dfe6e5,#2a3836);--tint:light-dark(#f2f7f6,#18241f);--teal:#2f9fb3;--blue:#2a6fb0;--green:#4a9e6b;--acc:light-dark(#b44a30,#f08a6c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{max-width:100%;display:block}
+.serif{font-family:"Gowun Batang",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.brand b{font:700 19px/1.1 "Gowun Batang",serif}
+.brand small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:auto}
+nav a{flex:none;text-decoration:none;font-size:14.5px;padding:10px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--tint)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.wash{background:linear-gradient(100deg,#bfe3ea 0%,#5fb9c9 18%,#e9f3f2 33%,#2f9fb3 47%,#9fd3c6 58%,#2a6fb0 72%,#7cc39a 86%,#d6ecdf 100%);position:relative}
+.wash::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 7px);mix-blend-mode:soft-light;pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0;align-items:stretch;padding-block:clamp(28px,5vw,64px)}
+.label{background:var(--paper);padding:clamp(24px,3vw,40px);position:relative;z-index:1;display:flex;flex-direction:column;gap:14px}
+.label .ser{font-size:13px;color:var(--soft)}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.2vw,48px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px}
+.lead{font-size:17px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.fill:hover{background:var(--acc);color:#fff}
+.shelf{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-end;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 18px 22px 28px;scrollbar-width:thin;scroll-padding-left:28px}
+.shelf a{flex:none;width:clamp(110px,11vw,150px);scroll-snap-align:start;text-decoration:none;transition:transform .25s}
+.shelf a:hover{transform:translateY(-6px)}
+.shelf img{width:100%;aspect-ratio:2/3.15;object-fit:cover;box-shadow:0 10px 18px rgba(10,40,50,.28),0 2px 0 rgba(0,0,0,.08);background:#fff}
+.shelf span{display:block;font-size:12.5px;margin-top:8px;color:#10292d;font-weight:500;line-height:1.35}
+.band{padding-block:clamp(36px,5vw,72px)}
+.tint{background:var(--tint)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:26px}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.scard:hover{border-color:var(--ink)}
+.scard .n{font:700 40px/1 "Gowun Batang",serif;color:var(--acc)}
+.scard .n.wait{font-size:22px;color:var(--soft)}
+.scard .n small{font-size:14px;color:var(--soft);font-weight:400;margin-left:4px}
+.scard p{margin:0;font-size:14px;color:var(--soft)}
+.strip{display:flex;gap:6px;margin-top:auto}
+.strip i{display:block;width:26px;height:38px;background-size:cover;background-position:center;border-radius:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.press{display:grid;gap:0;margin-top:20px}
+.pi{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.pi img{width:64px;aspect-ratio:2/3;object-fit:cover}
+.pi b{display:block;font-weight:500;line-height:1.45}
+.pi small{color:var(--soft);font-size:13px}
+.pagehead{padding-block:clamp(28px,4vw,52px)}
+.pagehead .label{max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:28px 20px;margin-top:8px}
+.bk{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.bk .cv{position:relative}
+.bk img{width:100%;aspect-ratio:2/3.15;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+.bk .no{position:absolute;left:0;top:10px;background:var(--ink);color:var(--bg);font:700 13px/1 "Noto Sans KR";padding:6px 9px}
+.bk b{font-family:"Gowun Batang",serif;font-size:17px;line-height:1.35;margin-top:6px}
+.bk small{color:var(--soft);font-size:13.5px}
+.bk:hover b{color:var(--acc)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:36px;text-align:center;color:var(--soft)}
+.detail{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-areas:"side head" "side body";column-gap:clamp(24px,4vw,56px);align-items:start}
+.dhead{grid-area:head}.dbody{grid-area:body}.side{grid-area:side;grid-row:1/span 2}
+.side{position:sticky;top:92px;display:flex;flex-direction:column;gap:16px}
+.side img.cover{width:100%;box-shadow:0 14px 28px rgba(0,0,0,.2)}
+table.meta{width:100%;border-collapse:collapse;font-size:14px}
+table.meta th{text-align:left;font-weight:500;color:var(--soft);padding:7px 10px 7px 0;width:6.5em;vertical-align:top;white-space:nowrap}
+table.meta td{padding:7px 0;border-top:1px solid var(--line)}
+table.meta th{border-top:1px solid var(--line)}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:18px 0 6px}
+.secnav a{flex:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.secnav a:hover{border-color:var(--ink)}
+.sec{padding:30px 0;border-top:1px solid var(--line)}
+.sec h3{margin-bottom:16px}
+.quote{font:400 clamp(22px,2.6vw,30px)/1.5 "Gowun Batang",serif;margin:0 0 18px;padding-left:18px;border-left:3px solid var(--teal)}
+.en{color:var(--soft);font-size:15px}
+.by{font-size:14px;color:var(--soft);margin-top:10px}
+.bio{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:start}
+.bio img{width:140px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.note{background:var(--tint);border-radius:12px;padding:20px 22px;margin-top:20px;font-family:"Gowun Batang",serif}
+.note .poem{columns:2 260px;column-gap:36px}
+.toc{columns:2 220px;column-gap:28px;padding:0;margin:0;list-style:none;font-size:15px}
+.toc li{break-inside:avoid;padding:3px 0}
+.toc li.part{font-weight:700;margin-top:10px;font-family:"Gowun Batang",serif}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
+.pv.one{grid-template-columns:minmax(0,1fr)}
+.poem{font:17px/1.85 "Gowun Batang",serif;white-space:pre-wrap;margin:0}
+.poem.prose{white-space:normal}
+.poem.prose p{margin:0 0 12px}
+.pt{font:700 19px/1.4 "Gowun Batang",serif;margin:0 0 12px}
+.fn{font-size:13px;color:var(--soft);margin-top:10px;white-space:pre-wrap}
+.art{background:var(--tint);border-radius:12px;padding:22px}
+.art b{font-family:"Gowun Batang",serif;font-size:19px;line-height:1.45;display:block}
+.art p{margin:12px 0 0}
+.wg{margin-top:34px}
+.wg>p{color:var(--soft);max-width:70ch}
+.witems{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:18px}
+.wi{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.wi img{width:110px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.wi b{font-family:"Gowun Batang",serif;font-size:17px;line-height:1.35;display:block}
+.wi small{color:var(--soft);font-size:13px;display:block;margin:4px 0}
+.wi .pr{color:var(--acc);font-weight:700;white-space:nowrap;font-size:14px}
+.wi p{margin:6px 0 0;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:22px 0}
+.fact{border-top:2px solid var(--ink);padding-top:10px}
+.fact b{font:700 30px/1.1 "Gowun Batang",serif;display:block}
+.fact span{font-size:14px;color:var(--soft)}
+.tl{list-style:none;padding:0;margin:14px 0 0}
+.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tl li b{color:var(--acc);white-space:nowrap}
+footer{background:#13201f;color:#d9e4e2;padding-block:40px;font-size:14px}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px}
+footer b{display:block;color:#fff;margin-bottom:6px;font-size:15px}
+.sbox{width:100%;max-width:560px;font:16px "Noto Sans KR";padding:12px 16px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);min-height:48px}
+.hint{color:var(--soft);font-size:14px;margin:10px 0 0}
+.clip{margin-top:14px}
+.clip summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--ink);border-radius:999px;font-size:15px;font-weight:500;list-style:none}
+.clip summary::-webkit-details-marker{display:none}
+.clip[open] summary{background:var(--ink);color:var(--bg)}
+.clips{max-width:720px;margin-top:16px;border:1px solid var(--line);background:#fff}
+.clips img{width:100%}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}
+.crumb a{text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body"}.side{grid-row:auto;margin:18px 0 8px}.side{position:static;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.pv{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(max-width:520px){.side{grid-template-columns:minmax(0,1fr)}.side img.cover{max-width:220px}.bio{grid-template-columns:minmax(0,1fr)}.bio img{width:120px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.wi{grid-template-columns:84px minmax(0,1fr)}.wi img{width:84px}}
+@media(prefers-reduced-motion:reduce){.shelf a{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img src="img/logo.png" alt="hanl 로고"><span><b>하늘퍼블리싱</b><small>Hanl Publishing · Stuttgart</small></span></a>
+  <nav id="nav">
+    <a href="#poetry">한국시 아카이브</a><a href="#fiction">한국소설 아카이브</a><a href="#prose">한국산문 아카이브</a><a href="#children">한국아동문학 아카이브</a><a href="#world">세계 그림책·동화</a><a href="#about">출판사 소개</a><a href="#search" aria-label="책 찾기">찾기</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap cols">
+  <div><b>하늘퍼블리싱 Hanl Publishing GmbH</b>독일 슈투트가르트 · 한국 충주<br>한국문학아카이브원과 함께 펴내는 이중언어 한국문학 총서</div>
+  <div><b>총서</b><a href="#poetry">한국시 아카이브 100인선</a><br><a href="#fiction">한국소설 아카이브 100인선</a><br><a href="#prose">한국산문 아카이브 100인선</a><br><a href="#children">한국아동문학 아카이브 100인선</a><br><a href="#world">세계 그림책·동화</a></div>
+  <div><b>문의</b>hanlbook23@gmail.com<br>hanlpublishing.com<br><span style="opacity:.7">© 2026 Hanl Publishing GmbH</span></div>
+</div></footer>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SER={poetry:{ko:'한국시 아카이브 100인선',en:'Korean Poet Archive',unit:'시인',d:'오늘의 한국 시인 100명의 시집을 한국어와 외국어로 나란히 엮습니다.'},
+ fiction:{ko:'한국소설 아카이브 100인선',en:'Korean Novelist Archive',unit:'소설가',d:'한국 소설가 100명의 소설집을 이중언어로 펴냅니다.'},
+ prose:{ko:'한국산문 아카이브 100인선',en:'Korean Essayist Archive',unit:'산문가',d:'수필과 산문, 희곡까지 한국 산문 100인의 목소리를 담습니다.'},
+ children:{ko:'한국아동문학 아카이브 100인선',en:'Korean Children’s Literature Archive',unit:'작가',d:'한국 동화와 동시를 세계의 어린이에게 전하는 새 총서를 준비하고 있습니다.'},
+ world:{ko:'세계 그림책·동화',en:'Picture Books from Europe',unit:'',d:'“가장 아름다운 책을 어린이의 손에.” 하늘퍼블리싱 한국출판부가 유럽의 아름다운 그림책과 동화를 우리말로 옮겨 펴냅니다.'}};
+let DATA=null;
+const byGenre=g=>DATA.books.filter(b=>b.genre===g).sort((a,b)=>a.no-b.no);
+const cardStrip=g=>byGenre(g).slice(0,5).map(b=>`<i style="background-image:url('${esc(b.cover)}')"></i>`).join('');
+function home(){
+  const all=[...DATA.books].sort((a,b)=>(b.article?.date||'').localeCompare(a.article?.date||''));
+  const shelf=all.map(b=>`<a href="#${esc(b.id)}"><img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy"><span>${esc(b.title)}<br>${esc(b.author)}</span></a>`).join('');
+  const worldN=DATA.world.reduce((n,g)=>n+g.items.reduce((m,i)=>m+(i.n||1),0),0);
+  const counts={poetry:byGenre('poetry').length,fiction:byGenre('fiction').length,prose:byGenre('prose').length,children:0,world:worldN};
+  const seen=new Set();const press=all.filter(b=>b.article&&!seen.has(b.article.title)&&seen.add(b.article.title)).slice(0,6).map(b=>`<a class="pi" href="#${esc(b.id)}"><img src="${esc(b.cover)}" alt=""><span><b>${esc(b.article.title)}</b><small>ABC뉴스 「오봉옥 시인의 기별」 ${esc(b.article.no??'')} · ${esc(b.article.date)}</small></span></a>`).join('');
+  return `<section class="wash"><div class="wrap hero">
+   <div class="label"><span class="ser">Hanl Publishing · Korean Literature Archive</span>
+    <h1>두 언어로 펴내는<br>한국문학</h1>
+    <p class="lead">독일 슈투트가르트의 하늘퍼블리싱은 한국문학아카이브원과 함께 한국의 시와 소설과 산문을 외국어와 한국어로 나란히 펴냅니다.</p>
+    <div class="btns"><a class="btn fill" href="#poetry">시집 둘러보기</a><a class="btn" href="#about">출판사 소개</a></div></div>
+   <div class="shelf" aria-label="최근 소개된 책">${shelf}</div></div></section>
+  <section class="band"><div class="wrap"><h2>다섯 개의 서가</h2>
+   <div class="series">${Object.entries(SER).map(([k,s])=>`<a class="scard" href="#${k}"><h3>${esc(s.ko)}</h3><span class="n${counts[k]?'':' wait'}">${counts[k]||'준비 중'}${counts[k]?'<small>권</small>':''}</span><p>${esc(s.d)}</p><span class="strip">${k==='world'?DATA.world.flatMap(g=>g.items).slice(0,5).map(i=>`<i style="background-image:url('${esc(i.cover)}')"></i>`).join(''):cardStrip(k)}</span></a>`).join('')}</div></div></section>
+  <section class="band tint"><div class="wrap two">
+   <div><h2>언론이 소개한 책</h2><p>ABC뉴스에 연재 중인 「오봉옥 시인의 기별(奇別)」은 해외에서 출간된 한국문학을 한 권씩 소개합니다.</p><div class="press">${press}</div></div>
+   <div><h2>왜 이중언어인가</h2><p>세계 곳곳에서 한국어를 배우는 사람은 빠르게 늘고 있지만 읽을 만한 한국문학 교재는 여전히 부족합니다. 하늘퍼블리싱의 모든 아카이브 도서는 영어·독일어·프랑스어·스페인어 등 외국어와 한국어를 한 권에 나란히 싣습니다. 외국 독자에게는 한국문학을 만나는 창이 되고, 한국어 학습자에게는 살아 있는 문학 교재가 됩니다.</p>
+    <div class="facts"><div class="fact"><b>300권</b><span>세 아카이브 출간 목표</span></div><div class="fact"><b>180여 개국</b><span>전자책으로 만나는 독자</span></div><div class="fact"><b>종이책 + 전자책</b><span>동시 출간</span></div></div>
+    <a class="btn" href="#about">더 알아보기</a></div></div></section>`;
+}
+function series(g){
+  const s=SER[g]; let body;
+  if(g==='world') body=DATA.world.map(w=>`<div class="wg"><h3>${esc(w.heading)}</h3><p>${esc(w.intro)}</p><div class="witems">${w.items.map(i=>`<div class="wi"><img src="${esc(i.cover)}" alt="${esc(i.title)} 표지" loading="lazy"><div><b>${esc(i.title)}</b><small>${esc(i.by)}</small><span class="pr">${esc(i.price)}</span><p>${esc(i.desc)}</p></div></div>`).join('')}</div></div>`).join('');
+  else{const L=byGenre(g); body=L.length?`<div class="grid">${L.map(b=>`<a class="bk" href="#${esc(b.id)}"><span class="cv"><img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy"><span class="no">${esc(b.no)}</span></span><b>${esc(b.title)}</b><small>${esc(b.author)} · ${esc(b.title_en)}</small></a>`).join('')}</div>`:`<div class="empty"><h3>곧 첫 권을 선보입니다</h3><p>한국아동문학 아카이브 100인선은 지금 준비하고 있습니다. 참여 문의는 hanlbook23@gmail.com으로 보내 주세요.</p></div>`;}
+  return `<section class="wash"><div class="wrap pagehead"><div class="label"><span class="ser">${esc(s.en)}</span><h1>${esc(s.ko)}</h1><p class="lead">${esc(s.d)}</p></div></div></section><section class="band"><div class="wrap">${body}</div></section>`;
+}
+const paras=a=>(a||[]).filter(x=>x!==undefined).map(p=>`<p>${esc(p)}</p>`).join('');
+const poem=(t,ls,prose)=>prose?`<p class="pt">${esc(t)}</p><div class="poem prose">${paras((ls||[]).filter(Boolean))}</div>`:`<p class="pt">${esc(t)}</p><pre class="poem">${esc((ls||[]).join('\n'))}</pre>`;
+function book(id){
+  const b=DATA.books.find(x=>x.id===id); if(!b) return series('poetry');
+  const s=SER[b.genre];
+  const meta=[['총서',`${s.ko} ${b.no}`],['영문 제목',b.title_en],['지은이',`${b.author} (${b.author_en})`],['번역·감수',b.translator],['언어',b.lang],['판형',b.format],['쪽수',b.pages&&b.pages+'쪽'],['ISBN',b.isbn],['정가',b.price],['출판사','Hanl Publishing GmbH']].filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
+  const blurb=b.blurb?`<section class="sec" id="s-blurb"><h3>표사</h3><p class="quote">${esc(b.quote)}</p>${paras(b.blurb.split('\n'))}${b.blurb_en?`<div class="en">${paras(b.blurb_en.split('\n'))}</div>`:''}${b.blurb_by?`<p class="by">— ${esc(b.blurb_by)}</p>`:''}</section>`:'';
+  const hasBio=(b.bio&&b.bio.length)||(b.bio_en&&b.bio_en.length);
+  const bio=hasBio?`<section class="sec" id="s-bio"><h3>지은이 소개</h3><div class="${b.photo?'bio':''}">${b.photo?`<img src="${esc(b.photo)}" alt="${esc(b.author)}">`:''}<div><p><b>${esc(b.author)}</b> <span class="en">${esc(b.author_en)}</span></p>${paras(b.bio)}${b.bio_en?`<div class="en">${paras(b.bio_en)}</div>`:''}</div></div>${b.note&&b.note.length?`<div class="note"><p class="pt">${esc(b.note_label)}</p><pre class="poem" style="font-size:16px">${esc(b.note.join('\n'))}</pre>${b.note_en&&b.note_en.length?`<div class="en" style="font-family:'Noto Sans KR'">${paras(b.note_en)}</div>`:''}</div>`:''}</section>`:'';
+  const toc=b.toc?`<ul class="toc">${b.toc.map(t=>/^\d부|^.부 \/|부 \/ /.test(t)||/^\d부\./.test(t)?`<li class="part">${esc(t)}</li>`:`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+  const pv=(b.preview||[]).map(p=>`<div class="pv${p.en_lines?'':' one'}"><div>${poem(p.title,p.lines,p.prose)}${p.foot?`<p class="fn">${esc(p.foot)}</p>`:''}</div>${p.en_lines?`<div class="en">${poem(p.en_title,p.en_lines,p.prose)}${p.notes?`<p class="fn">${esc([].concat(p.notes).join('\n'))}</p>`:''}</div>`:''}</div>`).join('');
+  const read=(toc||pv)?`<section class="sec" id="s-read"><h3>${b.genre==='poetry'?'차례와 대표시':'차례와 미리 읽기'}</h3>${toc}${pv}</section>`:'';
+  const a=b.article;
+  const art=a?`<section class="sec" id="s-press"><h3>언론 소개</h3><div class="art"><b>${esc(a.title)}</b><span class="en">ABC뉴스 「오봉옥 시인의 기별」 ${esc(a.no??'')} · 이재욱 기자 · ${esc(a.date)}</span><p>${esc(a.excerpt)}</p></div>${(b.press_images||[]).length?`<details class="clip"><summary>기사 전문 보기</summary><div class="clips">${b.press_images.map((src,i)=>`<img src="${esc(src)}" alt="기사 ${i+1}" loading="lazy">`).join('')}</div></details>`:''}</section>`:'';
+  const buy=`<section class="sec" id="s-buy"><h3>구매처</h3>${(b.buy||[]).length?`<div class="btns">${b.buy.map(x=>`<a class="btn fill" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('')}</div>`:'<p>온라인 서점 판매 정보를 곧 안내합니다.</p>'}<p class="hint">구입 문의 hanlbook23@gmail.com · 정가는 유럽 각국의 세금에 따라 실제 판매가가 다를 수 있습니다.</p></section>`;
+  const nav=[[blurb,'s-blurb','표사'],[bio,'s-bio','지은이'],[read,'s-read',b.genre==='poetry'?'대표시':'미리 읽기'],[art,'s-press','언론 소개'],[buy,'s-buy','구매처']].filter(x=>x[0]).map(x=>`<a href="#${x[1]}" data-sec>${x[2]}</a>`).join('');
+  return `<section class="band"><div class="wrap"><p class="crumb"><a href="#${b.genre}">${esc(s.ko)}</a> · ${esc(b.no)}</p><div class="detail">
+   <aside class="side"><img class="cover" src="${esc(b.cover)}" alt="${esc(b.title)} 표지"><table class="meta">${meta}</table></aside>
+   <div class="dhead"><h1>${esc(b.title)}</h1><p class="lead serif" style="margin-top:8px">${esc(b.title_en)}</p><p class="en">${esc(b.author)} · ${esc(s.unit)} · ${esc(b.author_en)}</p><div class="secnav">${nav}</div></div><div class="dbody">${blurb}${bio}${read}${art}${buy}</div></div></div></section>`;
+}
+function search(){
+  return `<section class="wash"><div class="wrap pagehead"><div class="label"><span class="ser">Search</span><h1>책 찾기</h1><input id="q" class="sbox" type="search" placeholder="책 제목, 지은이, 영문 제목으로 찾기" autocomplete="off"><p class="hint" id="qn"></p></div></div></section><section class="band"><div class="wrap"><div class="grid" id="qr"></div></div></section>`;
+}
+function runSearch(){
+  const q=document.getElementById('q'); if(!q) return;
+  const go=()=>{const t=q.value.trim().toLowerCase();
+    const L=DATA.books.filter(b=>!t||[b.title,b.author,b.title_en,b.author_en,SER[b.genre].ko].join(' ').toLowerCase().includes(t)).sort((a,b)=>a.genre.localeCompare(b.genre)||a.no-b.no);
+    const W=DATA.world.flatMap(g=>g.items).filter(i=>t&&[i.title,i.by].join(' ').toLowerCase().includes(t));
+    document.getElementById('qn').textContent=t?`${L.length+W.length}권을 찾았습니다.`:`모두 ${L.length}권의 아카이브 도서가 있습니다.`;
+    document.getElementById('qr').innerHTML=L.map(b=>`<a class="bk" href="#${esc(b.id)}"><span class="cv"><img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy"><span class="no">${esc(SER[b.genre].ko.slice(2,4))} ${esc(b.no)}</span></span><b>${esc(b.title)}</b><small>${esc(b.author)} · ${esc(b.title_en)}</small></a>`).join('')+W.map(i=>`<a class="bk" href="#world"><span class="cv"><img src="${esc(i.cover)}" alt="${esc(i.title)} 표지" loading="lazy"><span class="no">그림책</span></span><b>${esc(i.title)}</b><small>${esc(i.by)}</small></a>`).join('');};
+  q.addEventListener('input',go); go(); q.focus();
+}
+function about(){
+  return `<section class="wash"><div class="wrap pagehead"><div class="label"><span class="ser">About Hanl Publishing</span><h1>문학으로 사람과 사회를 잇는 출판사</h1><p class="lead">하늘퍼블리싱은 독일 슈투트가르트와 한국 충주에 거점을 둔 출판사입니다.</p></div></div></section>
+  <section class="band"><div class="wrap two"><div>
+   <p>한국에서 공립학교 교사로, 독일에서 발도르프학교 교사로 일한 설립자의 경험을 바탕으로, 문학을 통해 서로 다른 문화가 대화하는 길을 만들어 왔습니다. 책을 파는 데서 그치지 않고 독일어권 한국학과와 한국문화원, 공공도서관, 한글학교와 함께 한국문학을 시민의 대화로 넓혀 가고 있습니다.</p>
+   <p>독일에서는 한국문학을 영어와 독일어로 번역해 펴내고 있습니다. 한국문학아카이브원과 함께 『한국시 아카이브 100인선』 『한국소설 아카이브 100인선』 『한국산문 아카이브 100인선』을 펴내고 있으며, 모든 책은 외국어와 한국어를 나란히 실은 이중언어 도서로 종이책과 전자책이 함께 나옵니다. 앞으로 『한국아동문학 아카이브 100인선』도 펴낼 예정입니다.</p>
+   <p>한국출판부에서는 “가장 아름다운 책을 어린이의 손에”라는 뜻으로 유럽의 아름다운 그림책과 동화를 우리말로 옮겨 소개하고 있습니다.</p>
+   <div class="facts"><div class="fact"><b>2곳</b><span>슈투트가르트 · 충주</span></div><div class="fact"><b>3개 총서</b><span>시 · 소설 · 산문 아카이브</span></div><div class="fact"><b>21권</b><span>한국출판부 그림책·동화</span></div></div>
+  </div><div><h3>함께해 온 일</h3><ul class="tl">
+   <li><b>2023</b><span>조광희 작가 초청 강연회 (비엔나대학교, 스위스 동아시아연구소, 튀빙엔대학교 한국학과) · 독일 출판 정기간행물 Buchmarkt 11월호 소개</span></li>
+   <li><b>2024</b><span>베를린 한국·독일 도서전시회 참가와 청소년 강연 · 슈투트가르트 한글학교 지원 시작</span></li>
+   <li><b>2025</b><span>독일 이민자포럼 참가 · 브레멘 아리랑 축제 지원 · 슈투트가르트 한글학교 이루리 작가 초청 강연</span></li>
+   <li><b>2025</b><span>베를린 한국문화원 작가 초청 간담회(조광희 『인간의 법정』) · 베를린자유대 한국학과 후속 행사</span></li>
+   <li><b>2025</b><span>연극 「옥비녀」 베를린 리허설과 초연, 베를린시의회 이민정책포럼 개막 초대작 선정 · 한국출판산업진흥원 기획안 선정</span></li>
+  </ul><h3 style="margin-top:28px">독일에서 펴낸 책</h3><ul class="tl">
+   <li><b>Heaven in us</b><span>윤동주 시, 김환기 그림의 필사책</span></li>
+   <li><b>Human Court</b><span>조광희 장편소설 『인간의 법정』</span></li>
+   <li><b>Träum von mir</b><span>김멜라 단편소설집 『제 꿈 꾸세요』</span></li>
+  </ul></div></div></section>`;
+}
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  let html,cur=h;
+  if(!DATA){app.innerHTML='<div class="wrap band">불러오는 중…</div>';return}
+  if(h==='home'||h==='') html=home();
+  else if(SER[h]) html=series(h);
+  else if(h==='about') html=about();
+  else if(h==='search') html=search();
+  else if(DATA.books.some(b=>b.id===h)){html=book(h);cur=h.split('-')[0]}
+  else if(/^s-/.test(h)){const el=document.getElementById(h);if(el){el.scrollIntoView();return}html=home()}
+  else html=home();
+  app.innerHTML=html;
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+  if(h==='search') runSearch();
+}
+app.addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})});
+window.addEventListener('hashchange',route);
+fetch('books.json').then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{app.innerHTML='<div class="wrap band">도서 정보를 불러오지 못했습니다.</div>'});
+route();
+}
+</script>
+</body>
+</html>
