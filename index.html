@@ -284,7 +284,7 @@ function route(){
 }
 app.addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})});
 window.addEventListener('hashchange',route);
-fetch('books.json').then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{app.innerHTML='<div class="wrap band">도서 정보를 불러오지 못했습니다.</div>'});
+fetch('books.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{app.innerHTML='<div class="wrap band">도서 정보를 불러오지 못했습니다.</div>'});
 route();
 }
 </script>
