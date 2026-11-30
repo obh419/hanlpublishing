@@ -120,6 +120,7 @@ table.meta th{border-top:1px solid var(--line)}
 .poem{font:17px/1.85 "Gowun Batang",serif;white-space:pre-wrap;margin:0}
 .poem.prose{white-space:normal}
 .poem.prose p{margin:0 0 12px}
+.clip.more .art{margin-top:18px}
 .pt{font:700 19px/1.4 "Gowun Batang",serif;margin:0 0 12px}
 .fn{font-size:13px;color:var(--soft);margin-top:10px;white-space:pre-wrap}
 .art{background:var(--tint);border-radius:12px;padding:22px}
@@ -194,7 +195,7 @@ function home(){
   const shelf=all.map(b=>`<a href="#${esc(b.id)}"><img src="${esc(b.cover)}" alt="${esc(b.title)} 표지" loading="lazy"><span>${esc(b.title)}<br>${esc(b.author)}</span></a>`).join('');
   const worldN=DATA.world.reduce((n,g)=>n+g.items.reduce((m,i)=>m+(i.n||1),0),0);
   const counts={poetry:byGenre('poetry').length,fiction:byGenre('fiction').length,prose:byGenre('prose').length,children:0,world:worldN};
-  const seen=new Set();const press=all.filter(b=>b.article&&!seen.has(b.article.title)&&seen.add(b.article.title)).slice(0,6).map(b=>`<a class="pi" href="#${esc(b.id)}"><img src="${esc(b.cover)}" alt=""><span><b>${esc(b.article.title)}</b><small>ABC뉴스 「오봉옥 시인의 기별」 ${esc(b.article.no??'')} · ${esc(b.article.date)}</small></span></a>`).join('');
+  const seen=new Set();const press=all.filter(b=>b.article&&!seen.has(b.article.title)&&seen.add(b.article.title)).slice(0,6).map(b=>`<a class="pi" href="#${esc(b.id)}"><img src="${esc(b.cover)}" alt=""><span><b>${esc(b.article.title)}</b><small>${b.article.outlet?esc(b.article.outlet):`ABC뉴스 「오봉옥 시인의 기별」 ${esc(b.article.no??'')}`} · ${esc(b.article.date)}</small></span></a>`).join('');
   return `<section class="wash"><div class="wrap hero">
    <div class="label"><span class="ser">Hanl Publishing · Korean Literature Archive</span>
     <h1>두 언어로 펴내는<br>한국문학</h1>
@@ -228,7 +229,7 @@ function book(id){
   const pv=(b.preview||[]).map(p=>`<div class="pv${p.en_lines?'':' one'}"><div>${poem(p.title,p.lines,p.prose)}${p.foot?`<p class="fn">${esc(p.foot)}</p>`:''}</div>${p.en_lines?`<div class="en">${poem(p.en_title,p.en_lines,p.prose)}${p.notes?`<p class="fn">${esc([].concat(p.notes).join('\n'))}</p>`:''}</div>`:''}</div>`).join('');
   const read=(toc||pv)?`<section class="sec" id="s-read"><h3>${b.genre==='poetry'?'차례와 대표시':'차례와 미리 읽기'}</h3>${toc}${pv}</section>`:'';
   const a=b.article;
-  const art=a?`<section class="sec" id="s-press"><h3>언론 소개</h3><div class="art"><b>${esc(a.title)}</b><span class="en">ABC뉴스 「오봉옥 시인의 기별」 ${esc(a.no??'')} · 이재욱 기자 · ${esc(a.date)}</span><p>${esc(a.excerpt)}</p></div>${(b.press_images||[]).length?`<details class="clip"><summary>기사 전문 보기</summary><div class="clips">${b.press_images.map((src,i)=>`<img src="${esc(src)}" alt="기사 ${i+1}" loading="lazy">`).join('')}</div></details>`:''}</section>`:'';
+  const art=a?`<section class="sec" id="s-press"><h3>언론 소개</h3><div class="art"><b>${esc(a.title)}</b><span class="en">${a.outlet?`${esc(a.outlet)} · ${esc(a.reporter||'')}`:`ABC뉴스 「오봉옥 시인의 기별」 ${esc(a.no??'')} · 이재욱 기자`} · ${esc(a.date)}</span><p>${esc(a.excerpt)}</p></div>${(b.press_images||[]).length?`<details class="clip"><summary>기사 전문 보기</summary><div class="clips">${b.press_images.map((src,i)=>`<img src="${esc(src)}" alt="기사 ${i+1}" loading="lazy">`).join('')}</div></details>`:''}${(b.more_press||[]).length?`<details class="clip more"><summary>다른 기사 더 보기 (${b.more_press.length})</summary>${b.more_press.map(m=>`<div class="art"><b>${esc(m.title)}</b><span class="en">${esc(m.outlet)} · ${esc(m.reporter||'')} · ${esc(m.date)}</span></div><div class="clips">${(m.images||[]).map((src,i)=>`<img src="${esc(src)}" alt="${esc(m.title)} ${i+1}" loading="lazy">`).join('')}</div>`).join('')}</details>`:''}</section>`:'';
   const buy=`<section class="sec" id="s-buy"><h3>구매처</h3>${(b.buy||[]).length?`<div class="btns">${b.buy.map(x=>`<a class="btn fill" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('')}</div>`:'<p>온라인 서점 판매 정보를 곧 안내합니다.</p>'}<p class="hint">구입 문의 hanlbook23@gmail.com · 정가는 유럽 각국의 세금에 따라 실제 판매가가 다를 수 있습니다.</p></section>`;
   const nav=[[blurb,'s-blurb','표사'],[bio,'s-bio','지은이'],[read,'s-read',b.genre==='poetry'?'대표시':'미리 읽기'],[art,'s-press','언론 소개'],[buy,'s-buy','구매처']].filter(x=>x[0]).map(x=>`<a href="#${x[1]}" data-sec>${x[2]}</a>`).join('');
   return `<section class="band"><div class="wrap"><p class="crumb"><a href="#${b.genre}">${esc(s.ko)}</a> · ${esc(b.no)}</p><div class="detail">
