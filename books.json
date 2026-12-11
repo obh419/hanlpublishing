@@ -3152,6 +3152,89 @@
    ]
   },
   {
+   "id": "fiction-7",
+   "genre": "fiction",
+   "no": 7,
+   "title": "문어",
+   "title_en": "Octopus and Other Stories",
+   "author": "신호철",
+   "author_en": "Shin Ho-cheol",
+   "translator": "Mia Kim",
+   "format": null,
+   "pages": 184,
+   "isbn": "978-3-67619-040-4",
+   "price": "€15.50",
+   "lang": "영한 대역",
+   "cover": "img/shc_cover.jpg",
+   "photo": "img/shc_author.jpg",
+   "quote": "아무 쓸모도 없어 보이는 행위들 속에 남아 있는 마지막 존엄",
+   "blurb": "소설집 『문어』는 삶의 주변부에 놓인 인물들을 통해 생존의 블랙코미디를 들여다볼 수 있도록 열어 보이려는 시도였다. 그 시도를 통해 나는 무엇이 우리를 인간이라 불리게 하는지, 인간다움이 어디에서 시작되는지를 묻고 싶었다. 또한 비루하고 불편한 현실 속에서도 끝내 사라지지 않는 생명력과, 아무 쓸모도 없어 보이는 행위들 속에 남아 있는 마지막 존엄을 응시하고 싶었다.",
+   "blurb_en": "Octopus was an attempt to open up a view into the black comedy of survival, through characters positioned at the margins of life. Through that attempt, I wanted to ask what allows us to be called human, and where humanness begins. I also wanted to hold my gaze on the vitality that in the end does not disappear, even inside a shabby and uncomfortable reality, and on the last dignity that remains in acts that appear to be of no use at all.",
+   "blurb_by": "작가 / Author",
+   "bio": [
+    "2017년 부산일보 신춘문예 단편소설 당선",
+    "소설집 『원 그리기』(2023), 장편소설 『호모 위버멘쉬』, 전자책 장편소설 『타인의 기억들』(2024)",
+    "부산작가회의·부산소설가협회 회원"
+   ],
+   "bio_en": [
+    "Shin Ho-cheol made his literary debut in 2017 when his short story won the Busan Ilbo Spring Literary Contest. He published the short-story collection Drawing a Circle in 2023, followed by the novel Homo Übermensch and the ebook novel Memories of Others in 2024. He is a member of the Busan Writers' Association and the Busan Novelists' Association."
+   ],
+   "note_label": "작가의 말",
+   "note": [
+    "나는 오래전부터 품위 있게 설명되는 인간보다, 품위를 잃어버린 뒤에도 끝내 살아가는 인간에게 더 마음이 갔다. 냄새나고, 아프고, 욕망하고, 감시당하고, 조금씩 망가지는 몸들. 좁은 방과 수조와 병실과 화면 속에 밀려난 사람들. 그들은 세상이 기대하는 방식으로 자신을 증명하지 못하지만, 그렇다고 쉽게 사라지지도 않는다.",
+    "한편으로 과학에도 깊은 관심을 가져왔다. 생물학과 진화, 뇌와 의식, 질병과 죽음에 관한 이론들은 언제나 나를 매혹시켰다. 인간을 특별한 존재로 설명하려는 시도만큼이나, 인간 역시 하나의 생물이라는 사실 또한 흥미로웠다. 우리는 왜 욕망하고 두려워하는가. 자유의지라고 믿는 것들은 어디까지 우리 자신의 선택인가. 나는 그런 질문들을 따라가며 결국 인간이란 무엇인가라는 오래된 물음으로 되돌아오곤 했다.",
+    "이 책에 묶인 인물들은 대체로 훌륭한 사람이라고 말하기 어렵다. 그들은 속이고, 피하고, 훔쳐보고, 이용하고, 자기 몸이나 타인의 몸을 함부로 다루기도 한다. 그러나 나는 그들을 비판하거나 변호하고 싶지는 않았다. 다만 그들이 왜 그렇게라도 살아 있으려 하는지, 왜 비루하고 우스운 몸짓으로라도 자기 존재를 확인하려 하는지 알고 싶었다.",
+    "어떤 사람은 먹물을 뿜고, 어떤 사람은 벌침 앞에 손을 내밀고, 어떤 사람은 몸이 죽어가는 와중에도 색종이를 창밖으로 날린다. 그 행동들은 세상에 아무 쓸모가 없을지도 모른다. 그러나 어쩌면 인간이 마지막까지 붙잡는 것은 거창한 의미가 아니라 그런 쓸모없는 몸짓일지도 모른다.",
+    "과학은 현상을 이해하기 위한 강력한 도구이지만, 소설은 그 이해의 빈틈을 들여다보게 한다. 나는 이 소설을 통해 여전히 설명하지 못하는 인간의 모순을 탐색하고 싶었다. 이 소설들은 어쩌면 그 두 시선이 만나는 자리에서 태어난 이야기들이다.",
+    "그 쓸모없음 속에 남아 있는 절박한 몸짓을, 이 소설들 안에 붙잡아두고 싶었다."
+   ],
+   "note_en": [
+    "For a long time, I have been drawn less to people whose lives can be explained with dignity than to those who go on living even after dignity has been stripped away. Bodies that smell, ache, desire, are watched, and slowly fall apart. People pushed into cramped rooms, fish tanks, hospital wards, and screens. They cannot prove themselves in the ways the world demands, yet neither do they disappear so easily.",
+    "At the same time, I have long been deeply interested in science. Biology and evolution, the brain and consciousness, illness and death have always fascinated me. I have found it just as compelling that human beings, too, are living organisms as I have the attempts to define them as something exceptional. Why do we desire? Why do we fear? How much of what we call free will is truly our own choice? Following such questions, I often found myself returning to the oldest one of all: What does it mean to be human?",
+    "The characters in this collection are, for the most part, difficult to call admirable people. They deceive, evade, spy, exploit, and at times treat their own bodies—or those of others—with carelessness. Yet I had no desire to condemn or defend them. I wanted only to understand why they struggle to remain alive even in such ways, why they try to affirm their own existence through gestures so shabby, so absurd.",
+    "One person sprays ink. Another stretches out a hand before a wasp's sting. Another sends colored paper drifting out the window even as his body is dying. Such acts may serve no purpose at all in the world. And yet perhaps what human beings cling to until the very end is not some grand meaning, but gestures as useless as these.",
+    "Science is a powerful tool for understanding the world, but fiction allows us to look into what that understanding leaves unexplained. Through these stories, I wanted to explore the contradictions in human beings that still elude explanation. Perhaps they were born where those two ways of seeing meet.",
+    "I wanted to preserve, within these stories, the desperate gestures that remain in the midst of that very uselessness."
+   ],
+   "toc": [
+    "프랙탈 / Fractal",
+    "관측 가능한 불두덩의 중력장 / Observable Gravity Field of the Mons Pubis",
+    "문어 / Octopus",
+    "슈뢰딩거 고양이 / Schrödinger's Cat"
+   ],
+   "preview": [
+    {
+     "title": "표제작 「문어」에서",
+     "lines": [
+      "자갈치의 새벽 공기는 소름 끼치도록 차갑다. 가끔 방송사에서 활기찬 삶의 현장을 취재한답시고 카메라를 들이댈 때 상철은 코웃음을 쳤다. 활기차? 여긴 바다 수백 미터 아래 심해다.",
+      "어릴 적엔 자갈치가 그냥 자갈치였다. 엄마 꽁무니 따라다니며 주전부리하고 엄마 손으로 발라 주는 생선살로 밥 먹던 시절에는 말이다. 하지만 삶의 방편이 이것밖에 없다는 것을, 갖은 핑계에도 불구하고 받아들여야 했던 날부터는 이곳이 깊은 바닷속으로 변해 있었다. 다리 잃은 문어는 살아갈 수 없는 곳. 이빨 날카로운 심해어가 시퍼렇게 불 밝히고, 대왕오징어와 고래가 싸우는 곳. 상철은 옷을 여미고 콧물을 킁, 빨아들인다."
+     ],
+     "en_title": "from “Octopus”",
+     "en_lines": [
+      "The dawn air of Jagalchi is cold enough to raise gooseflesh. Sometimes, when television crews came with cameras shoved forward, claiming they were capturing the lively scene of working people’s lives, Sang-cheol would snort.",
+      "Lively?",
+      "This place was the deep sea, hundreds of meters below the surface.",
+      "When he was young, Jagalchi was simply Jagalchi. Back then, he followed behind Mother, eating snacks from the stalls and filling his belly with rice mixed with fish meat Mother had carefully picked from the bones herself. But from the day he was forced to accept—despite every excuse he had made to himself—that this was the only way he could make a living, the place had changed. It had become the bottom of the ocean. A place where an octopus missing a leg could not survive. A place where sharp-toothed deep-sea creatures glowed blue in the darkness, where giant squid battled whales. Sang-cheol pulls his clothes tighter around himself and sniffs back his runny nose."
+     ],
+     "prose": true
+    }
+   ],
+   "article": {
+    "title": "먹물 한 줄기로 버티는 사람들…신호철 소설집 『문어』",
+    "date": "2026.12.11",
+    "no": 30,
+    "excerpt": "세상에 아무 쓸모없어 보이는 그 몸짓이 사람을 끝까지 사람이게 한다. 비루한 삶 속에서 끝내 꺼지지 않는 그 존엄을 신호철 작가는 놓치지 않는다. 문어가 뿜은 먹물 한 줄기가 이제 바다를 건넌다."
+   },
+   "press_images": [
+    "img/press/shc_1.jpg",
+    "img/press/shc_2.jpg",
+    "img/press/shc_3.jpg",
+    "img/press/shc_4.jpg",
+    "img/press/shc_5.jpg"
+   ],
+   "buy": []
+  },
+  {
    "id": "prose-2",
    "genre": "prose",
    "no": 2,
